@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&family=Playfair+Display:ital,wght@1,700&family=Lato:wght@300;400&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #1a0533 0%, #3b0764 40%, #6b1a8c 70%, #a83268 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: 'Lato', sans-serif;
+    position: relative;
+  }
+
+  .stars {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .star {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle var(--dur, 3s) ease-in-out infinite;
+    opacity: 0;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; }
+    50% { opacity: var(--op, 0.8); }
+  }
+
+  .bouquet-wrapper {
+    position: relative;
+    z-index: 10;
+    animation: floatDown 1.6s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+    transform: translateY(-120vh);
+    margin-bottom: 2rem;
+  }
+
+  @keyframes floatDown {
+    0% { transform: translateY(-120vh) rotate(-8deg); }
+    60% { transform: translateY(10px) rotate(2deg); }
+    80% { transform: translateY(-12px) rotate(-1deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+  }
+
+  .bouquet-svg {
+    width: 260px;
+    height: 340px;
+    filter: drop-shadow(0 18px 40px rgba(0,0,0,0.5));
+  }
+
+  .petals-burst {
+    position: absolute;
+    top: 30px; left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  .petal-particle {
+    position: absolute;
+    width: 10px; height: 14px;
+    border-radius: 50% 50% 50% 0;
+    animation: petalFall linear infinite;
+    opacity: 0;
+  }
+
+  @keyframes petalFall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(340px) translateX(var(--drift, 0px)) rotate(360deg); opacity: 0; }
+  }
+
+  .message-block {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    animation: fadeRise 1.2s ease forwards;
+    animation-delay: 1.4s;
+    opacity: 0;
+  }
+
+  @keyframes fadeRise {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  .we-love {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 3.2rem;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 0 40px rgba(255,180,255,0.7), 0 2px 8px rgba(0,0,0,0.4);
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+  }
+
+  .maa-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 4.5rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #ffd6e7, #ffb3d9, #ff80bf, #ffd6e7);
+    background-size: 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 3s linear infinite;
+    animation-delay: 2.6s;
+    text-shadow: none;
+    filter: drop-shadow(0 0 20px rgba(255,130,200,0.8));
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+
+  .hearts-row {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .heart {
+    font-size: 1.6rem;
+    animation: heartBeat 1.2s ease-in-out infinite;
+    display: inline-block;
+  }
+
+  .heart:nth-child(2) { animation-delay: 0.2s; font-size: 2rem; }
+  .heart:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.3); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.2); }
+    70% { transform: scale(1); }
+  }
+
+  .subtitle {
+    margin-top: 0.8rem;
+    font-size: 1rem;
+    color: rgba(255,220,240,0.8);
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .floating-roses {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .floating-rose {
+    position: absolute;
+    font-size: var(--size, 1.4rem);
+    animation: roseFloat linear infinite;
+    opacity: 0;
+    top: -60px;
+  }
+
+  @keyframes roseFloat {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0.9; }
+    100% { transform: translateY(110vh) translateX(var(--sway, 0px)) rotate(var(--spin, 360deg)); opacity: 0; }
+  }
+
+  .glow-ring {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,180,255,0.2);
+    animation: pulse-ring 2.5s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .glow-ring:nth-child(2) { width: 420px; height: 420px; animation-delay: 0.8s; border-color: rgba(255,150,220,0.12); }
+  .glow-ring:nth-child(3) { width: 520px; height: 520px; animation-delay: 1.6s; border-color: rgba(255,120,200,0.07); }
+
+  @keyframes pulse-ring {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+    50% { transform: translate(-50%, -50%) scale(1.05); opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+<div class="floating-roses" id="roses"></div>
+
+<div class="glow-ring"></div>
+<div class="glow-ring"></div>
+<div class="glow-ring"></div>
+
+<div class="bouquet-wrapper">
+  <svg class="bouquet-svg" viewBox="0 0 260 340" xmlns="http://www.w3.org/2000/svg">
+    <!-- Ribbon / wrap -->
+    <path d="M100 240 Q130 220 160 240 L155 310 Q130 330 105 310 Z" fill="#e8a0c0" opacity="0.9"/>
+    <path d="M112 240 Q130 226 148 240 L145 308 Q130 322 115 308 Z" fill="#f5c6dc"/>
+    <path d="M120 290 Q130 283 140 290 Q135 316 130 324 Q125 316 120 290Z" fill="#e8a0c0"/>
+    <!-- Ribbon bow -->
+    <ellipse cx="110" cy="248" rx="18" ry="10" fill="#f07cb0" transform="rotate(-20,110,248)"/>
+    <ellipse cx="150" cy="248" rx="18" ry="10" fill="#f07cb0" transform="rotate(20,150,248)"/>
+    <circle cx="130" cy="248" r="9" fill="#e8327a"/>
+
+    <!-- Leaves -->
+    <ellipse cx="82" cy="195" rx="18" ry="9" fill="#2d8a4e" transform="rotate(-40,82,195)"/>
+    <ellipse cx="178" cy="185" rx="18" ry="9" fill="#2d8a4e" transform="rotate(40,178,185)"/>
+    <ellipse cx="70" cy="170" rx="14" ry="7" fill="#3aaa60" transform="rotate(-55,70,170)"/>
+    <ellipse cx="190" cy="165" rx="14" ry="7" fill="#3aaa60" transform="rotate(55,190,165)"/>
+    <ellipse cx="90" cy="215" rx="16" ry="8" fill="#259046" transform="rotate(-30,90,215)"/>
+    <ellipse cx="172" cy="210" rx="16" ry="8" fill="#259046" transform="rotate(30,172,210)"/>
+
+    <!-- Stems -->
+    <line x1="130" y1="235" x2="100" y2="165" stroke="#4a7c2f" stroke-width="3" stroke-linecap="round"/>
+    <line x1="130" y1="235" x2="130" y2="148" stroke="#4a7c2f" stroke-width="3" stroke-linecap="round"/>
+    <line x1="130" y1="235" x2="160" y2="162" stroke="#4a7c2f" stroke-width="3" stroke-linecap="round"/>
+    <line x1="130" y1="235" x2="88" y2="145" stroke="#4a7c2f" stroke-width="3" stroke-linecap="round"/>
+    <line x1="130" y1="235" x2="172" y2="148" stroke="#4a7c2f" stroke-width="3" stroke-linecap="round"/>
+    <line x1="130" y1="235" x2="108" y2="130" stroke="#4a7c2f" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="130" y1="235" x2="152" y2="128" stroke="#4a7c2f" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Rose 1 - center big (red) -->
+    <g transform="translate(130,100)">
+      <circle cx="0" cy="0" r="28" fill="#c0172a" opacity="0.3"/>
+      <ellipse cx="-12" cy="6" rx="16" ry="12" fill="#e8203a" transform="rotate(-30,-12,6)"/>
+      <ellipse cx="12" cy="6" rx="16" ry="12" fill="#e8203a" transform="rotate(30,12,6)"/>
+      <ellipse cx="0" cy="-14" rx="14" ry="10" fill="#e8203a" transform="rotate(-10,0,-14)"/>
+      <ellipse cx="-10" cy="-6" rx="13" ry="9" fill="#f04050" transform="rotate(-20,-10,-6)"/>
+      <ellipse cx="10" cy="-6" rx="13" ry="9" fill="#f04050" transform="rotate(20,10,-6)"/>
+      <ellipse cx="0" cy="2" rx="11" ry="8" fill="#f5687a"/>
+      <ellipse cx="-5" cy="-2" rx="8" ry="6" fill="#f98090" transform="rotate(-10,-5,-2)"/>
+      <ellipse cx="5" cy="-2" rx="8" ry="6" fill="#f98090" transform="rotate(10,5,-2)"/>
+      <circle cx="0" cy="0" r="7" fill="#ffa0b0"/>
+    </g>
+
+    <!-- Rose 2 - left (pink) -->
+    <g transform="translate(95,120)">
+      <ellipse cx="-9" cy="4" rx="13" ry="9" fill="#e060a0" transform="rotate(-30,-9,4)"/>
+      <ellipse cx="9" cy="4" rx="13" ry="9" fill="#e060a0" transform="rotate(30,9,4)"/>
+      <ellipse cx="0" cy="-10" rx="11" ry="8" fill="#e060a0"/>
+      <ellipse cx="-8" cy="-4" rx="10" ry="7" fill="#ee7db5" transform="rotate(-20,-8,-4)"/>
+      <ellipse cx="8" cy="-4" rx="10" ry="7" fill="#ee7db5" transform="rotate(20,8,-4)"/>
+      <ellipse cx="0" cy="0" rx="8" ry="6" fill="#f5a0cc"/>
+      <circle cx="0" cy="0" r="5" fill="#ffc8e0"/>
+    </g>
+
+    <!-- Rose 3 - right (coral) -->
+    <g transform="translate(165,115)">
+      <ellipse cx="-9" cy="4" rx="13" ry="9" fill="#e05020" transform="rotate(-30,-9,4)"/>
+      <ellipse cx="9" cy="4" rx="13" ry="9" fill="#e05020" transform="rotate(30,9,4)"/>
+      <ellipse cx="0" cy="-10" rx="11" ry="8" fill="#e05020"/>
+      <ellipse cx="-8" cy="-4" rx="10" ry="7" fill="#f07040" transform="rotate(-20,-8,-4)"/>
+      <ellipse cx="8" cy="-4" rx="10" ry="7" fill="#f07040" transform="rotate(20,8,-4)"/>
+      <ellipse cx="0" cy="0" rx="8" ry="6" fill="#f5a070"/>
+      <circle cx="0" cy="0" r="5" fill="#ffd0b0"/>
+    </g>
+
+    <!-- Rose 4 - far left (purple) -->
+    <g transform="translate(78,110)">
+      <ellipse cx="-8" cy="3" rx="11" ry="8" fill="#8030c0" transform="rotate(-30,-8,3)"/>
+      <ellipse cx="8" cy="3" rx="11" ry="8" fill="#8030c0" transform="rotate(30,8,3)"/>
+      <ellipse cx="0" cy="-8" rx="10" ry="7" fill="#8030c0"/>
+      <ellipse cx="-7" cy="-3" rx="9" ry="6" fill="#a060d8" transform="rotate(-20,-7,-3)"/>
+      <ellipse cx="7" cy="-3" rx="9" ry="6" fill="#a060d8" transform="rotate(20,7,-3)"/>
+      <circle cx="0" cy="0" r="7" fill="#c090f0"/>
+    </g>
+
+    <!-- Rose 5 - far right (yellow) -->
+    <g transform="translate(182,108)">
+      <ellipse cx="-8" cy="3" rx="11" ry="8" fill="#c09010" transform="rotate(-30,-8,3)"/>
+      <ellipse cx="8" cy="3" rx="11" ry="8" fill="#c09010" transform="rotate(30,8,3)"/>
+      <ellipse cx="0" cy="-8" rx="10" ry="7" fill="#c09010"/>
+      <ellipse cx="-7" cy="-3" rx="9" ry="6" fill="#e0b030" transform="rotate(-20,-7,-3)"/>
+      <ellipse cx="7" cy="-3" rx="9" ry="6" fill="#e0b030" transform="rotate(20,7,-3)"/>
+      <circle cx="0" cy="0" r="7" fill="#f5d870"/>
+    </g>
+
+    <!-- Small flower buds -->
+    <g transform="translate(110,88)">
+      <ellipse cx="0" cy="0" rx="8" ry="6" fill="#f080c0"/>
+      <ellipse cx="-5" cy="-3" rx="6" ry="4" fill="#f8a8d8" transform="rotate(-20,-5,-3)"/>
+      <ellipse cx="5" cy="-3" rx="6" ry="4" fill="#f8a8d8" transform="rotate(20,5,-3)"/>
+    </g>
+    <g transform="translate(150,85)">
+      <ellipse cx="0" cy="0" rx="8" ry="6" fill="#80c8f0"/>
+      <ellipse cx="-5" cy="-3" rx="6" ry="4" fill="#b0e0ff" transform="rotate(-20,-5,-3)"/>
+      <ellipse cx="5" cy="-3" rx="6" ry="4" fill="#b0e0ff" transform="rotate(20,5,-3)"/>
+    </g>
+
+    <!-- Baby's breath dots -->
+    <circle cx="115" cy="72" r="4" fill="white" opacity="0.9"/>
+    <circle cx="128" cy="65" r="3" fill="white" opacity="0.85"/>
+    <circle cx="142" cy="70" r="4" fill="white" opacity="0.9"/>
+    <circle cx="105" cy="80" r="3" fill="white" opacity="0.8"/>
+    <circle cx="155" cy="77" r="3" fill="white" opacity="0.8"/>
+    <circle cx="120" cy="58" r="2.5" fill="white" opacity="0.75"/>
+    <circle cx="138" cy="56" r="2.5" fill="white" opacity="0.75"/>
+  </svg>
+</div>
+
+<div class="message-block">
+  <div class="we-love">We Love You</div>
+  <div class="maa-text">Maa ❤️</div>
+  <div class="hearts-row">
+    <span class="heart">🌸</span>
+    <span class="heart">💖</span>
+    <span class="heart">🌸</span>
+  </div>
+  <div class="subtitle">Har dil ki awaz</div>
+</div>
+
+<script>
+const starsContainer = document.getElementById('stars');
+for (let i = 0; i < 80; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  s.style.left = Math.random() * 100 + '%';
+  s.style.top = Math.random() * 100 + '%';
+  s.style.setProperty('--dur', (2 + Math.random() * 4) + 's');
+  s.style.setProperty('--op', (0.4 + Math.random() * 0.6).toFixed(2));
+  s.style.animationDelay = (Math.random() * 5) + 's';
+  if (Math.random() > 0.6) { s.style.width = s.style.height = '3px'; }
+  starsContainer.appendChild(s);
+}
+
+const rosesContainer = document.getElementById('roses');
+const roseEmojis = ['🌸','🌺','🌹','💮','🌷'];
+function spawnRose() {
+  const r = document.createElement('div');
+  r.className = 'floating-rose';
+  r.textContent = roseEmojis[Math.floor(Math.random() * roseEmojis.length)];
+  r.style.left = (5 + Math.random() * 90) + '%';
+  r.style.setProperty('--size', (0.9 + Math.random() * 1.4) + 'rem');
+  const dur = 5 + Math.random() * 6;
+  r.style.setProperty('--sway', (Math.random() > 0.5 ? 1 : -1) * (30 + Math.random() * 60) + 'px');
+  r.style.setProperty('--spin', (Math.random() > 0.5 ? 1 : -1) * (180 + Math.random() * 360) + 'deg');
+  r.style.animationDuration = dur + 's';
+  r.style.animationDelay = (Math.random() * 3) + 's';
+  rosesContainer.appendChild(r);
+  setTimeout(() => r.remove(), (dur + 3) * 1000);
+}
+setInterval(spawnRose, 600);
+for (let i = 0; i < 6; i++) setTimeout(spawnRose, i * 300);
+</script>
+</body>
+</html>

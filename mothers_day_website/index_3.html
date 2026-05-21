@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Letter For Maa ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    height:100vh;
+    overflow:hidden;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-family:'Poppins',sans-serif;
+
+    background:
+    linear-gradient(135deg,#ff8fab,#ffc2d1,#ffe5ec);
+
+    position:relative;
+}
+
+/* Floating Hearts */
+
+.hearts{
+
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+.hearts span{
+
+    position:absolute;
+    bottom:-100px;
+
+    font-size:25px;
+
+    animation:floatUp 10s linear infinite;
+
+    opacity:0.7;
+}
+
+@keyframes floatUp{
+
+    0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+    }
+
+    10%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* Letter Box */
+
+.letter-container{
+
+    position:relative;
+    z-index:5;
+
+    width:90%;
+    max-width:700px;
+
+    padding:40px;
+
+    border-radius:30px;
+
+    background:rgba(255,255,255,0.2);
+
+    backdrop-filter:blur(15px);
+
+    box-shadow:0 20px 50px rgba(0,0,0,0.2);
+
+    animation:popup 1s ease;
+}
+
+@keyframes popup{
+
+    from{
+        transform:scale(0.7);
+        opacity:0;
+    }
+
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+/* Heading */
+
+.title{
+
+    text-align:center;
+
+    font-size:50px;
+
+    color:white;
+
+    margin-bottom:30px;
+
+    text-shadow:
+    0 0 10px white,
+    0 0 20px #ff4f7b;
+}
+
+/* Paper */
+
+.paper{
+
+    background:white;
+
+    border-radius:25px;
+
+    padding:35px;
+
+    min-height:300px;
+
+    box-shadow:
+    inset 0 0 20px rgba(0,0,0,0.08);
+}
+
+/* Typed Text */
+
+#typingText{
+
+    font-size:28px;
+
+    line-height:2;
+
+    color:#444;
+
+    font-family:'Dancing Script',cursive;
+
+    white-space:pre-line;
+}
+
+/* Cursor */
+
+.cursor{
+
+    display:inline-block;
+
+    color:#ff4f7b;
+
+    animation:blink 0.8s infinite;
+}
+
+@keyframes blink{
+
+    50%{
+        opacity:0;
+    }
+}
+
+/* NEXT BUTTON */
+
+.next-btn{
+
+    margin-top:30px;
+
+    padding:15px 35px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:#ff4f7b;
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.next-btn:hover{
+
+    transform:scale(1.08);
+
+    background:#ff2f63;
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+    .title{
+        font-size:35px;
+    }
+
+    #typingText{
+        font-size:22px;
+    }
+
+    .paper{
+        padding:25px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Floating Hearts -->
+
+<div class="hearts">
+
+    <span style="left:5%; animation-delay:0s;">❤️</span>
+    <span style="left:15%; animation-delay:2s;">💖</span>
+    <span style="left:25%; animation-delay:4s;">💕</span>
+    <span style="left:35%; animation-delay:1s;">💗</span>
+    <span style="left:45%; animation-delay:5s;">❤️</span>
+    <span style="left:55%; animation-delay:3s;">💞</span>
+    <span style="left:65%; animation-delay:6s;">💖</span>
+    <span style="left:75%; animation-delay:2s;">💕</span>
+    <span style="left:85%; animation-delay:7s;">❤️</span>
+
+</div>
+
+<!-- Letter -->
+
+<div class="letter-container">
+
+    <h1 class="title">
+        💌 Letter For Maa 💌
+    </h1>
+
+    <div class="paper">
+
+        <div id="typingText"></div>
+
+        <span class="cursor">|</span>
+
+    </div>
+
+    <!-- NEXT BUTTON -->
+
+    <div style="text-align:center;">
+
+        <button class="next-btn" onclick="goNext()">
+
+            Next ❤️
+
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+/* MESSAGE */
+
+const message = `Dill se likha hua letter ❤️
+
+I Love You Maa 💖
+
+Tumi duniyar sob theke bhalo maa 🌸`;
+
+/* TYPING EFFECT */
+
+let i = 0;
+
+const speed = 70;
+
+const typingText =
+document.getElementById("typingText");
+
+function typeText(){
+
+    if(i < message.length){
+
+        typingText.innerHTML +=
+        message.charAt(i);
+
+        i++;
+
+        setTimeout(typeText,speed);
+    }
+}
+
+typeText();
+
+/* NEXT PAGE */
+
+function goNext(){
+
+    window.location.href =
+    "gift.html";
+
+}
+
+</script>
+
+</body>
+</html>

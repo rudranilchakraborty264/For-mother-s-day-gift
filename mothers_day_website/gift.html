@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Special Gift For Maa ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    height:100vh;
+    overflow:auto;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-family:'Poppins',sans-serif;
+
+    background:
+    linear-gradient(135deg,#ff8fab,#ffc2d1,#ffe5ec);
+
+    position:relative;
+    perspective: 1200px;
+    flex-wrap: wrap;
+}
+
+/* Floating Hearts */
+
+.hearts{
+
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+}
+
+.hearts span{
+
+    position:absolute;
+
+    bottom:-100px;
+
+    font-size:25px;
+
+    animation:floatUp 10s linear infinite;
+
+    opacity:0.7;
+}
+
+@keyframes floatUp{
+
+    0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+    }
+
+    10%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* MAIN CONTAINER */
+
+.container{
+
+    position:relative;
+
+    z-index:10;
+
+    text-align:center;
+    padding: 50px 20px;
+}
+
+/* PHOTO VIEWER */
+
+.viewer{
+
+    display:none;
+
+    margin-top:50px;
+
+    animation:fadeIn 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    padding: 20px;
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(40px) scale(0.95);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+.photo{
+
+    width:100%;
+    max-width:700px;
+    height:auto;
+    aspect-ratio: 16/9;
+
+    object-fit:contain;
+
+    border-radius:30px;
+
+    border:12px solid white;
+
+    box-shadow:
+    0 30px 80px rgba(0,0,0,0.25),
+    0 0 0 2px #ff4f7b,
+    inset 0 1px 3px rgba(255,255,255,0.4);
+
+    transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.photo:hover {
+    transform: scale(1.02);
+    filter: brightness(1.05);
+}
+
+/* BUTTON */
+
+.next-btn{
+
+    margin-top:30px;
+
+    padding:16px 45px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:
+    linear-gradient(135deg,#ff4f7b 0%,#ff2f63 100%);
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:0.3s ease;
+
+    box-shadow:
+    0 15px 40px rgba(255,79,123,0.3),
+    inset 0 1px 0 rgba(255,255,255,0.2);
+
+    border: 2px solid rgba(255,255,255,0.3);
+}
+
+.next-btn:hover{
+
+    transform:scale(1.1) translateY(-3px);
+
+    background:
+    linear-gradient(135deg,#ff2f63 0%,#ff0052 100%);
+
+    box-shadow:
+    0 20px 50px rgba(255,79,123,0.4),
+    inset 0 1px 0 rgba(255,255,255,0.2);
+}
+
+.next-btn:active {
+    transform: scale(0.98) translateY(-1px);
+}
+
+.end-btn {
+    margin-top:30px;
+    padding:16px 45px;
+    border:none;
+    border-radius:50px;
+    background:
+    linear-gradient(135deg,#ff6b8a 0%,#ff1744 100%);
+    color:white;
+    font-size:18px;
+    font-weight:700;
+    cursor:pointer;
+    transition:0.3s ease;
+    box-shadow:
+    0 15px 40px rgba(255,79,123,0.3),
+    inset 0 1px 0 rgba(255,255,255,0.2);
+    border: 2px solid rgba(255,255,255,0.3);
+    display:none;
+}
+
+.end-btn:hover{
+    transform:scale(1.1) translateY(-3px);
+    background:
+    linear-gradient(135deg,#ff1744 0%,#d50000 100%);
+    box-shadow:
+    0 20px 50px rgba(255,79,123,0.4),
+    inset 0 1px 0 rgba(255,255,255,0.2);
+}
+
+.end-btn:active {
+    transform: scale(0.98) translateY(-1px);
+}
+
+/* TITLE */
+
+.title{
+
+    color:white;
+
+    font-size:56px;
+
+    margin-bottom:40px;
+
+    text-shadow:
+    0 0 10px rgba(255,255,255,0.5),
+    0 0 30px rgba(255,79,123,0.3),
+    0 4px 20px rgba(0,0,0,0.1);
+
+    letter-spacing: 2px;
+}
+
+/* TABLET */
+
+@media(max-width:1024px){
+    .title{
+        font-size:42px;
+        margin-bottom:35px;
+    }
+
+    .envelope{
+        width:340px;
+        height:240px;
+    }
+
+    .photo{
+        max-width:600px;
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    body {
+        height: auto;
+        min-height: 100vh;
+        padding: 20px 0;
+    }
+
+    .container {
+        padding: 30px 15px;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .title{
+        font-size:28px;
+        margin-bottom:25px;
+        margin-top: 10px;
+    }
+
+    .viewer{
+        margin-top: 40px;
+        padding: 15px;
+        width: 100%;
+    }
+
+    .photo{
+        max-width: 100%;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16/9;
+        object-fit: contain;
+        border-radius: 20px;
+        border-width: 10px;
+    }
+
+    .next-btn {
+        padding: 12px 28px;
+        font-size: 15px;
+        margin-top: 20px;
+        width: 90%;
+        max-width: 280px;
+    }
+
+    .next-btn:hover {
+        transform: scale(1.05) translateY(-2px);
+    }
+
+    .end-btn {
+        padding: 12px 28px;
+        font-size: 15px;
+        margin-top: 15px;
+        width: 90%;
+        max-width: 280px;
+    }
+
+    .hearts span {
+        font-size: 18px;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media(max-width:480px){
+
+    .title{
+        font-size:24px;
+        margin-bottom:20px;
+        margin-top: 15px;
+    }
+
+    .viewer {
+        margin-top: 30px;
+        padding: 10px;
+    }
+
+    .photo {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16/9;
+        object-fit: contain;
+        border-radius: 15px;
+        border-width: 8px;
+        min-height: auto;
+    }
+
+    .next-btn {
+        padding: 10px 24px;
+        font-size: 14px;
+        margin-top: 15px;
+        width: 85%;
+        max-width: 250px;
+    }
+
+    .end-btn {
+        padding: 10px 24px;
+        font-size: 14px;
+        margin-top: 12px;
+        width: 85%;
+        max-width: 250px;
+    }
+
+    .hearts span {
+        font-size: 16px;
+    }
+
+    .container {
+        padding: 20px 10px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Floating Hearts -->
+
+<div class="hearts">
+
+    <span style="left:5%; animation-delay:0s;">❤️</span>
+    <span style="left:15%; animation-delay:2s;">💖</span>
+    <span style="left:25%; animation-delay:4s;">💕</span>
+    <span style="left:35%; animation-delay:1s;">💗</span>
+    <span style="left:45%; animation-delay:5s;">❤️</span>
+    <span style="left:55%; animation-delay:3s;">💞</span>
+    <span style="left:65%; animation-delay:6s;">💖</span>
+    <span style="left:75%; animation-delay:2s;">💕</span>
+    <span style="left:85%; animation-delay:7s;">❤️</span>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="container">
+
+    <h1 class="title">
+        💌 Special Memories 💌
+    </h1>
+
+    <!-- PHOTO VIEWER -->
+
+    <div class="viewer" id="viewer" style="display: block;">
+
+        <!-- PHOTO -->
+
+        <img
+        src="1.jpg"
+        id="photo"
+        class="photo"
+        >
+
+        <br>
+
+        <!-- NEXT BUTTON -->
+
+        <button class="next-btn" onclick="nextPhoto()" id="nextBtn">
+
+            Next ❤️
+
+        </button>
+
+        <!-- END BUTTON -->
+
+        <button class="end-btn" onclick="endGallery()" id="endBtn">
+
+            The End 💕
+
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+/* PHOTO LIST */
+/* BAD ME APNI IMAGES YAHAN DAL DENA */
+
+const photos = [
+
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg",
+    "5.jpg",
+    "6.jpg",
+    "7.jpg",
+    "8.jpg",
+    "9.jpg"
+
+];
+
+let current = 0;
+
+/* ELEMENTS */
+
+const photo =
+document.getElementById("photo");
+
+const nextBtn =
+document.getElementById("nextBtn");
+
+const endBtn =
+document.getElementById("endBtn");
+
+/* NEXT PHOTO */
+
+function nextPhoto(){
+
+    current++;
+
+    if(current >= photos.length){
+
+        current = photos.length - 1;
+        nextBtn.style.display = "none";
+        endBtn.style.display = "inline-block";
+        return;
+    }
+
+    /* FADE EFFECT */
+
+    photo.style.opacity = 0;
+
+    setTimeout(()=>{
+
+        photo.src = photos[current];
+
+        photo.style.opacity = 1;
+
+    },300);
+}
+
+/* END GALLERY */
+
+function endGallery(){
+    window.location.href = "end.html";
+}
+
+</script>
+
+</body>
+</html>

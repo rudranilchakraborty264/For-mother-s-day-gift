@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mother's Day ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#ff4d6d,#ff8fab,#ffc2d1);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    perspective:1200px;
+}
+
+/* Animated Background Hearts */
+
+.hearts{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:0;
+}
+
+.hearts span{
+    position:absolute;
+    bottom:-100px;
+    color:rgba(255,255,255,0.7);
+    font-size:20px;
+    animation:float 10s linear infinite;
+}
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+    }
+
+    10%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* Main Card */
+
+.container{
+    position:relative;
+    z-index:2;
+    text-align:center;
+    transform-style:preserve-3d;
+    animation:rotate3d 8s ease-in-out infinite alternate;
+}
+
+@keyframes rotate3d{
+
+    from{
+        transform:rotateY(-12deg) rotateX(5deg);
+    }
+
+    to{
+        transform:rotateY(12deg) rotateX(-5deg);
+    }
+}
+
+.title{
+    font-size:90px;
+    font-weight:700;
+    color:white;
+
+    text-shadow:
+        0 0 10px #fff,
+        0 0 20px #ff4d6d,
+        0 0 40px #ff4d6d,
+        0 0 80px #ff4d6d;
+
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+
+    from{
+        transform:scale(1);
+    }
+
+    to{
+        transform:scale(1.05);
+    }
+}
+
+.maa{
+    display:block;
+    font-size:120px;
+    color:#fff8dc;
+    margin-top:10px;
+
+    text-shadow:
+        0 0 20px #fff,
+        0 0 40px #ffd166,
+        0 0 80px #ff9f1c;
+}
+
+/* Message */
+
+.message{
+    margin-top:25px;
+    color:white;
+    font-size:22px;
+    max-width:800px;
+    line-height:1.8;
+    text-shadow:0 0 10px rgba(0,0,0,0.3);
+}
+
+/* Button */
+
+.btn{
+    margin-top:35px;
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    font-size:20px;
+    cursor:pointer;
+
+    background:white;
+    color:#ff4d6d;
+
+    font-weight:bold;
+
+    transition:0.4s;
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.btn:hover{
+    transform:scale(1.1);
+    background:#ffe5ec;
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+    .title{
+        font-size:50px;
+    }
+
+    .maa{
+        font-size:70px;
+    }
+
+    .message{
+        font-size:16px;
+        padding:0 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Floating Hearts -->
+
+<div class="hearts">
+
+    <span style="left:5%; animation-delay:0s;">❤️</span>
+    <span style="left:15%; animation-delay:2s;">💖</span>
+    <span style="left:25%; animation-delay:4s;">💕</span>
+    <span style="left:35%; animation-delay:1s;">💗</span>
+    <span style="left:45%; animation-delay:5s;">❤️</span>
+    <span style="left:55%; animation-delay:3s;">💞</span>
+    <span style="left:65%; animation-delay:6s;">💖</span>
+    <span style="left:75%; animation-delay:2s;">💕</span>
+    <span style="left:85%; animation-delay:7s;">❤️</span>
+    <span style="left:95%; animation-delay:1s;">💗</span>
+
+</div>
+
+<!-- Main Content -->
+
+<div class="container">
+
+    <div class="title">
+
+        I LOVE YOU
+
+        <span class="maa">
+            MAA ❤️
+        </span>
+
+    </div>
+
+    <div class="message">
+
+        Happy Mother's Day 🌸
+        <br>
+
+        Maa, duniya ki sabse special insaan ho.
+        <br>
+
+        Tere bina meri duniya adhuri hai ❤️
+
+    </div>
+
+    <!-- BUTTON -->
+
+    <button class="btn" onclick="openLovePage()">
+
+        Click For Love 💌
+
+    </button>
+
+</div>
+
+<script>
+
+/* OPEN NEXT PAGE */
+
+function openLovePage(){
+
+    window.location.href = "index_1.html";
+
+}
+
+</script>
+
+</body>
+</html>

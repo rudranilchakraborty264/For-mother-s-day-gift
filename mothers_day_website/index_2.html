@@ -1,0 +1,779 @@
+<!-- index_2.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Mother's Day Game ❤️</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      overflow:hidden;
+      height:100vh;
+
+      background:
+      linear-gradient(135deg,#ff7eb3,#ffb6c1,#ffd6e7);
+    }
+
+    /* Screens */
+
+    .screen{
+      position:fixed;
+      inset:0;
+
+      display:none;
+
+      align-items:center;
+      justify-content:center;
+
+      text-align:center;
+
+      padding:20px;
+    }
+
+    .screen.active{
+      display:flex;
+    }
+
+    /* Cards */
+
+    .start-card,
+    .win-card{
+
+      width:min(92vw,680px);
+
+      padding:40px 28px;
+
+      border-radius:28px;
+
+      background:rgba(255,255,255,0.18);
+
+      backdrop-filter:blur(14px);
+
+      box-shadow:0 20px 60px rgba(0,0,0,0.18);
+
+      color:white;
+
+      animation:popIn 0.8s ease;
+    }
+
+    @keyframes popIn{
+
+      from{
+        transform:scale(0.85);
+        opacity:0;
+      }
+
+      to{
+        transform:scale(1);
+        opacity:1;
+      }
+    }
+
+    .title{
+
+      font-size:clamp(34px,6vw,64px);
+
+      font-weight:700;
+
+      text-shadow:0 0 18px rgba(255,255,255,0.8);
+
+      margin-bottom:12px;
+    }
+
+    .subtitle{
+
+      font-size:clamp(16px,2.6vw,22px);
+
+      line-height:1.7;
+
+      margin-bottom:28px;
+    }
+
+    /* Button */
+
+    .btn{
+
+      border:none;
+      outline:none;
+
+      cursor:pointer;
+
+      padding:14px 28px;
+
+      border-radius:999px;
+
+      background:white;
+
+      color:#ff4f7b;
+
+      font-size:18px;
+
+      font-weight:700;
+
+      box-shadow:0 12px 30px rgba(0,0,0,0.18);
+
+      transition:0.25s;
+    }
+
+    .btn:hover{
+
+      transform:scale(1.06);
+
+      background:#fff2f6;
+    }
+
+    /* HUD */
+
+    .hud{
+
+      position:fixed;
+
+      top:14px;
+      left:14px;
+      right:14px;
+
+      display:flex;
+
+      justify-content:space-between;
+
+      align-items:center;
+
+      z-index:20;
+
+      color:white;
+    }
+
+    .score{
+
+      background:rgba(255,255,255,0.18);
+
+      backdrop-filter:blur(10px);
+
+      padding:10px 16px;
+
+      border-radius:999px;
+
+      font-weight:700;
+    }
+
+    .instruction{
+
+      background:rgba(255,255,255,0.16);
+
+      backdrop-filter:blur(10px);
+
+      padding:10px 16px;
+
+      border-radius:999px;
+
+      font-size:14px;
+    }
+
+    .game-area{
+      position:fixed;
+      inset:0;
+      overflow:hidden;
+    }
+
+    /* Hearts */
+
+    .heart{
+
+      position:absolute;
+
+      font-size:32px;
+
+      cursor:pointer;
+
+      user-select:none;
+
+      animation:
+      rise var(--dur) linear forwards,
+      sway 2.8s ease-in-out infinite alternate;
+
+      z-index:5;
+    }
+
+    @keyframes rise{
+
+      0%{
+        transform:translateY(0) scale(0.9);
+        opacity:0;
+      }
+
+      10%{
+        opacity:1;
+      }
+
+      100%{
+        transform:
+        translateY(-120vh)
+        scale(1.35)
+        rotate(360deg);
+
+        opacity:1;
+      }
+    }
+
+    @keyframes sway{
+
+      from{
+        margin-left:0px;
+      }
+
+      to{
+        margin-left:18px;
+      }
+    }
+
+    .heart.collected{
+
+      pointer-events:none;
+
+      animation:collect 0.55s ease forwards;
+    }
+
+    @keyframes collect{
+
+      0%{
+        transform:scale(1);
+        opacity:1;
+      }
+
+      100%{
+        transform:scale(0.2);
+        opacity:0;
+      }
+    }
+
+    /* Gift */
+
+    .gift-wrap{
+
+      margin-top:26px;
+
+      display:flex;
+
+      flex-direction:column;
+
+      align-items:center;
+
+      gap:12px;
+    }
+
+    .gift-box{
+
+      position:relative;
+
+      width:170px;
+      height:140px;
+
+      border-radius:18px;
+
+      background:
+      linear-gradient(180deg,#ff6f91,#ff3f6c);
+
+      overflow:hidden;
+
+      box-shadow:0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    .gift-box::before{
+
+      content:"";
+
+      position:absolute;
+
+      left:50%;
+      top:0;
+
+      width:26px;
+      height:100%;
+
+      transform:translateX(-50%);
+
+      background:rgba(255,255,255,0.35);
+    }
+
+    .gift-box::after{
+
+      content:"";
+
+      position:absolute;
+
+      top:50%;
+      left:0;
+
+      width:100%;
+      height:26px;
+
+      transform:translateY(-50%);
+
+      background:rgba(255,255,255,0.35);
+    }
+
+    .gift-lid{
+
+      position:absolute;
+
+      top:-28px;
+      left:50%;
+
+      width:190px;
+      height:42px;
+
+      transform:translateX(-50%);
+
+      border-radius:16px;
+
+      background:
+      linear-gradient(180deg,#ff92ad,#ff5d82);
+
+      transition:0.7s;
+
+      z-index:2;
+    }
+
+    .opened .gift-lid{
+
+      transform:
+      translateX(-50%)
+      rotate(-18deg)
+      translateY(-12px);
+    }
+
+    .gift-fill{
+
+      position:absolute;
+
+      left:0;
+      bottom:0;
+
+      width:100%;
+      height:0%;
+
+      background:
+      linear-gradient(180deg,#ffd166,#ff9f1c);
+
+      transition:0.35s;
+    }
+
+    .tiny-note{
+      font-size:15px;
+      color:white;
+    }
+
+    /* Burst Hearts */
+
+    .burst-heart{
+
+      position:fixed;
+
+      font-size:22px;
+
+      z-index:30;
+
+      pointer-events:none;
+
+      animation:burst 1s ease forwards;
+    }
+
+    @keyframes burst{
+
+      0%{
+        transform:translate(0,0) scale(1);
+        opacity:1;
+      }
+
+      100%{
+        transform:
+        translate(var(--bx),var(--by))
+        scale(0.4);
+
+        opacity:0;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- START SCREEN -->
+
+<section id="startScreen" class="screen active">
+
+  <div class="start-card">
+
+    <div class="title">
+      Start the Game
+    </div>
+
+    <div class="subtitle">
+
+      Maa, aapko floating hearts ko pakadna hai ❤️
+      <br><br>
+
+      10 hearts pakad liye to aap jeet jaogi 🎉
+
+    </div>
+
+    <button class="btn" id="startBtn">
+      Start the Game
+    </button>
+
+  </div>
+
+</section>
+
+<!-- GAME SCREEN -->
+
+<section id="gameScreen" class="screen">
+
+  <div class="hud">
+
+    <div class="score">
+
+      Hearts:
+      <span id="score">0</span>/10
+
+    </div>
+
+    <div class="instruction">
+
+      Click the hearts ❤️
+
+    </div>
+
+  </div>
+
+  <div class="game-area" id="gameArea"></div>
+
+</section>
+
+<!-- WIN SCREEN -->
+
+<section id="winScreen" class="screen">
+
+  <div class="win-card">
+
+    <div class="title">
+
+      You Won Maa 🎉
+
+    </div>
+
+    <div class="subtitle">
+
+      Aapne saare hearts collect kar liye ❤️
+
+    </div>
+
+    <div class="gift-wrap">
+
+      <div class="gift-box" id="giftBox">
+
+        <div class="gift-lid"></div>
+
+        <div class="gift-fill" id="giftFill"></div>
+
+      </div>
+
+      <div class="tiny-note">
+
+        Gift box full ho gaya ❤️
+
+      </div>
+
+      <button class="btn" id="openGiftBtn">
+
+        Open Gift Box 🎁
+
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+
+const startScreen =
+document.getElementById('startScreen');
+
+const gameScreen =
+document.getElementById('gameScreen');
+
+const winScreen =
+document.getElementById('winScreen');
+
+const gameArea =
+document.getElementById('gameArea');
+
+const startBtn =
+document.getElementById('startBtn');
+
+const openGiftBtn =
+document.getElementById('openGiftBtn');
+
+const scoreEl =
+document.getElementById('score');
+
+const giftBox =
+document.getElementById('giftBox');
+
+const giftFill =
+document.getElementById('giftFill');
+
+let score = 0;
+
+let gameRunning = false;
+
+let spawnTimer = null;
+
+const heartEmoji =
+['❤️','💖','💕','💗','💞'];
+
+/* CHANGE SCREEN */
+
+function setScreen(active){
+
+  [startScreen,gameScreen,winScreen]
+
+  .forEach(s => s.classList.remove('active'));
+
+  active.classList.add('active');
+}
+
+/* RANDOM */
+
+function rand(min,max){
+
+  return Math.random()*(max-min)+min;
+}
+
+/* CREATE HEART */
+
+function createHeart(){
+
+  if(!gameRunning) return;
+
+  const heart =
+  document.createElement('div');
+
+  heart.className = 'heart';
+
+  heart.textContent =
+  heartEmoji[Math.floor(Math.random()*heartEmoji.length)];
+
+  const size = rand(26,42);
+
+  const left = rand(3,92);
+
+  const dur = rand(8,14);
+
+  heart.style.fontSize = size + 'px';
+
+  heart.style.left = left + 'vw';
+
+  heart.style.bottom = '-60px';
+
+  heart.style.setProperty('--dur',dur + 's');
+
+  heart.addEventListener('click', () => {
+
+    collectHeart(heart);
+
+  });
+
+  gameArea.appendChild(heart);
+
+  setTimeout(() => {
+
+    if(heart.parentNode){
+
+      heart.remove();
+
+    }
+
+  },dur*1000);
+}
+
+/* COLLECT HEART */
+
+function collectHeart(heart){
+
+  if(heart.classList.contains('collected'))
+  return;
+
+  heart.classList.add('collected');
+
+  score++;
+
+  scoreEl.textContent = score;
+
+  const percent =
+  Math.min((score/10)*100,100);
+
+  giftFill.style.height =
+  percent + '%';
+
+  burstHearts(
+  heart.getBoundingClientRect());
+
+  setTimeout(() => {
+
+    if(heart.parentNode){
+
+      heart.remove();
+
+    }
+
+  },550);
+
+  if(score >= 10){
+
+    winGame();
+  }
+}
+
+/* BURST */
+
+function burstHearts(rect){
+
+  const emojis =
+  ['💖','💕','❤️','💗'];
+
+  for(let i=0;i<8;i++){
+
+    const b =
+    document.createElement('div');
+
+    b.className='burst-heart';
+
+    b.textContent =
+    emojis[Math.floor(Math.random()*emojis.length)];
+
+    b.style.left =
+    rect.left + 'px';
+
+    b.style.top =
+    rect.top + 'px';
+
+    b.style.setProperty('--bx',
+    rand(-90,90)+'px');
+
+    b.style.setProperty('--by',
+    rand(-120,120)+'px');
+
+    document.body.appendChild(b);
+
+    setTimeout(()=>b.remove(),1000);
+  }
+}
+
+/* WIN */
+
+function winGame(){
+
+  gameRunning = false;
+
+  clearInterval(spawnTimer);
+
+  setTimeout(() => {
+
+    setScreen(winScreen);
+
+  },700);
+}
+
+/* OPEN GIFT */
+
+function openGift(){
+
+  giftBox.classList.add('opened');
+
+  for(let i=0;i<14;i++){
+
+    const conf =
+    document.createElement('div');
+
+    conf.className='burst-heart';
+
+    conf.textContent =
+    ['💝','🎀','✨','❤️']
+    [Math.floor(Math.random()*4)];
+
+    const box =
+    giftBox.getBoundingClientRect();
+
+    conf.style.left =
+    (box.left + box.width/2)+'px';
+
+    conf.style.top =
+    (box.top + box.height/2)+'px';
+
+    conf.style.setProperty('--bx',
+    rand(-150,150)+'px');
+
+    conf.style.setProperty('--by',
+    rand(-180,120)+'px');
+
+    document.body.appendChild(conf);
+
+    setTimeout(()=>conf.remove(),1000);
+  }
+}
+
+/* START GAME */
+
+startBtn.addEventListener('click', () => {
+
+  score = 0;
+
+  scoreEl.textContent = score;
+
+  giftFill.style.height='0%';
+
+  gameRunning = true;
+
+  setScreen(gameScreen);
+
+  spawnTimer =
+  setInterval(createHeart,650);
+
+});
+
+/* OPEN GIFT + GO NEXT PAGE */
+
+openGiftBtn.addEventListener('click', () => {
+
+  openGift();
+
+  setTimeout(() => {
+
+    window.location.href =
+    "index_3.html";
+
+  },2000);
+
+});
+
+</script>
+
+</body>
+</html>
